@@ -1,8 +1,8 @@
 when creating an appointment, the following constraints must be enforced.
-- [ ] appointment cannot be created in the past (start_time >= now()) (model, db)
-- [ ] end time must be greater than start time (model, db)
-- [ ] appointment for the same pet cannot overlap
-- [ ] appointment for the same user cannot overlap
+- [x] appointment cannot be created in the past (start_time >= now()) (model, db)
+- [x] end time must be greater than start time (model, db)
+- [x] appointment for the same pet cannot overlap
+- [x] appointment for the same user cannot overlap
 - [ ] appointment cannot be made outside the stylist's availability window (model, db)
 - [ ] appointment cannot overlap with the stylist's timeoff windows
 - [ ] appointment start time cannot overlap with a prior appointment's end time + buffer
