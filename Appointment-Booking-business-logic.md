@@ -14,7 +14,7 @@ Model level enforcements:
 
 -appointments:
 - [ ] appointment cannot be created in the past (start_time >= now())
-- [] end time must be greater than start time.
+- [ ] end time must be greater than start time.
 - [ ] appointment cannot be made outside the stylist's availability window.
 - [ ] appointment cannot overlap with the stylist's timeoff windows.
 
