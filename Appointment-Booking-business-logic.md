@@ -1,14 +1,24 @@
-when creating an appointment, the following constraints must be enforced.
-- [x] appointment cannot be created in the past (start_time >= now()) (model, db)
-- [x] end time must be greater than start time (model, db)
-- [x] appointment for the same pet cannot overlap
-- [x] appointment for the same user cannot overlap
-- [ ] appointment cannot be made outside the stylist's availability window (model, db)
-- [ ] appointment cannot overlap with the stylist's timeoff windows
-- [x] appointment start time cannot overlap with a prior appointment's end time + buffer
-- [x] appointment end time + buffer cannot overlap with a later appointment's start time
 
-when creating time off, the following constraints must be enforced:
-- [ ] timeoff cannot be created in the past
-- [ ] timeoff window cannot overlap with another timeoff window of the same stylist
-- [ ] timeoff window cannot overlap with a confirmed appointment
+DB level enforcements:
+
+-appointments:
+- [X] end time must be greater than start time.
+- [X] appointment for the same client cannot overlap.
+- [X] appointment for the same pet cannot overlap.
+- [X] appointment(+buffer) for the same stylist cannot overlap.
+
+-timeoffs:
+- [X] timeoff window for the same stylist cannot overlap.
+
+Model level enforcements:
+
+-appointments:
+- [ ] appointment cannot be created in the past (start_time >= now())
+- [] end time must be greater than start time.
+- [ ] appointment cannot be made outside the stylist's availability window.
+- [ ] appointment cannot overlap with the stylist's timeoff windows.
+
+-timeoffs:
+- [ ] timeoff cannot be created in the past.
+- [ ] timeoff window cannot overlap with a confirmed appointment.
+
